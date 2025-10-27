@@ -1,0 +1,234 @@
+/* General reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Modern font */
+    text-align: center;
+}
+
+body {
+    background: linear-gradient(to right, #341530, #34495e); /* Soft dark gradient */
+    color: #ecf0f1; /* Light grey for text */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pushes footer/bottom content down */
+    align-items: center;
+    padding-bottom: 2rem; /* Space for a potential footer */
+}
+
+/* Header style */
+h1 {
+    background-color: #2b3a4a; /* Slightly lighter than body background */
+    color: #f1c40f; /* Vibrant yellow for highlight */
+    height: 5rem;
+    line-height: 5rem;
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+    width: 100%; /* Ensure it spans full width */
+    margin-bottom: 3rem; /* More space below title */
+}
+
+/* Choices container */
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 4rem; /* Increased gap */
+    margin-top: 3rem;
+    flex-wrap: wrap; /* Allows choices to wrap on smaller screens */
+}
+
+/* Individual choice styling */
+.choice {
+    width: 200px; /* Slightly larger choices */
+    height: 200px; /* Make it square */
+    padding: 15px;
+    background-color: #0a1f34; /* Matches body background for depth */
+    border-radius: 15px; /* Softer rounded corners */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); /* Prominent shadow */
+    border: 2px solid #5a6979; /* Subtle border for definition */
+}
+
+.choice:hover {
+    cursor: pointer;
+    background-color: #4c6883; /* Lighter on hover */
+    transform: translateY(-8px) scale(1.05); /* Lift and slightly enlarge */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6); /* More intense shadow on hover */
+    border-color: #f1c40f; /* Highlight border with accent color */
+}
+
+/* Styling for the button inside the choice div (remove if not needed for interaction) */
+/* If the entire .choice div is clickable, you can remove the button styles */
+.choice button {
+    border: none;
+    background: none;
+    padding: 0; /* Remove default button padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: inherit; /* Inherit text color */
+}
+
+
+/* Image styling */
+.choice img {
+    width: 120px; /* Consistent image size */
+    height: 120px;
+    object-fit: contain; /* Ensures entire image is visible, no cropping */
+    border-radius: 8px; /* Slightly rounded images */
+    border: none; /* No extra border on image */
+    margin-bottom: 10px;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.3)); /* Subtle shadow for image */
+}
+
+/* Text below image */
+.choice h4 {
+    font-size: 1.2rem;
+    margin-top: 5px;
+    color: #ecf0f1;
+    text-transform: capitalize; /* "Rock" instead of "ROCK" */
+    font-weight: 600; /* Bolder text */
+}
+
+/* Score board */
+.score-board {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.8rem;
+    margin-top: 4rem;
+    gap: 6rem; /* Increased gap */
+    background-color: rgba(0, 0, 0, 0.2); /* Semi-transparent background */
+    padding: 1.5rem 3rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.score p {
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #bdc3c7; /* Lighter grey for labels */
+}
+
+#user-score,
+#comp-score {
+    font-size: 4.5rem; /* Larger score numbers */
+    font-weight: bold;
+    color: #f1c40f; /* Accent color for scores */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Text shadow for scores */
+}
+
+/* Message box */
+.msg-container {
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+}
+
+#msg {
+    background-color: #46082e; /* Default message background */
+    color: #ecf0f1;
+    font-size: 1.8rem; /* Larger message text */
+    display: inline-block;
+    padding: 1.2rem 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    transition: background 0.4s ease, color 0.4s ease; /* Smooth transitions */
+    min-width: 300px; /* Ensures message box has minimum width */
+    max-width: 90%;
+}
+
+/* Win/Loss/Draw message colors */
+#msg[style*="green"] { /* When background is green */
+    background-color: #27ae60; /* Success green */
+    color: #fff;
+}
+
+#msg[style*="red"] { /* When background is red */
+    background-color: #e74c3c; /* Error red */
+    color: #fff;
+}
+
+#msg[style*="#081b31"] { /* Default draw color (if you want a specific one) */
+    background-color: #3a0834; /* Keep it consistent with default box */
+    color: #ecf0f1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.2rem;
+        height: 4rem;
+        line-height: 4rem;
+    }
+
+    .choices {
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .choice {
+        width: 150px;
+        height: 150px;
+        padding: 10px;
+    }
+
+    .choice img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .choice h4 {
+        font-size: 1rem;
+    }
+
+    .score-board {
+        font-size: 1.5rem;
+        gap: 3rem;
+        margin-top: 3rem;
+        padding: 1rem 2rem;
+    }
+
+    #user-score,
+    #comp-score {
+        font-size: 3.5rem;
+    }
+
+    #msg {
+        font-size: 1.5rem;
+        padding: 1rem 1.5rem;
+        min-width: unset;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    .choices {
+        flex-direction: column; /* Stack choices vertically */
+        align-items: center;
+    }
+    .score-board {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
